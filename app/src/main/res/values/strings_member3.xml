@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Member 3: Flashcards, Quiz and Quiz Result strings -->
+<resources>
+    <!-- Flashcards -->
+    <string name="flash_title">Flashcards</string>
+    <string name="flash_search_hint">Search flashcards</string>
+    <string name="flash_empty">No flashcards found</string>
+    <string name="flash_tap_hint">Tap to flip, long-press to delete</string>
+    <string name="flash_add_desc">Add flashcard</string>
+    <string name="flash_add_title">Add flashcard</string>
+    <string name="flash_hint_arabic">Arabic text</string>
+    <string name="flash_hint_translit">Transliteration</string>
+    <string name="flash_hint_meaning">English meaning</string>
+    <string name="flash_btn_save">Save</string>
+    <string name="flash_btn_cancel">Cancel</string>
+    <string name="flash_btn_delete">Delete</string>
+    <string name="flash_required">Required</string>
+    <string name="flash_fill_all">Please fill all fields</string>
+    <string name="flash_added">Flashcard added</string>
+    <string name="flash_add_failed">Could not add the flashcard</string>
+    <string name="flash_deleted">Flashcard deleted</string>
+    <string name="flash_delete_failed">Could not delete the flashcard</string>
+    <string name="flash_delete_title">Delete flashcard</string>
+    <string name="flash_delete_msg">Delete this flashcard?</string>
+    <string name="flash_no_results_for">No flashcards found for \"%1$s\"</string>
+    <string-array name="flash_categories">
+        <item>Salah</item>
+        <item>Athkar</item>
+        <item>Prayer names</item>
+    </string-array>
+
+    <!-- Quiz -->
+    <string name="quiz_title">Salah Quiz</string>
+    <string name="quiz_progress">Question %1$d / %2$d</string>
+    <string name="quiz_next">Next</string>
+    <string name="quiz_finish">Finish</string>
+    <string name="quiz_choose">Please choose an answer</string>
+    <string name="quiz_correct">Correct!</string>
+    <string name="quiz_wrong">Wrong – the answer is %1$s</string>
+
+    <!-- Quiz result -->
+    <string name="result_title">Quiz Result</string>
+    <string name="result_headline">%1$d / %2$d – %3$s</string>
+    <string name="result_excellent">Excellent!</string>
+    <string name="result_good">Good job!</string>
+    <string name="result_keep_practicing">Keep practicing!</string>
+    <string name="result_row_score">Score</string>
+    <string name="result_row_percentage">Percentage</string>
+    <string name="result_row_xp_earned">XP earned</string>
+    <string name="result_row_total_xp">Total XP</string>
+    <string name="result_row_level">Level</string>
+    <string name="result_past_title">Past attempts</string>
+    <string name="result_col_date">Date</string>
+    <string name="result_col_score">Score</string>
+    <string name="result_col_xp">XP</string>
+    <string name="result_saved">Result saved</string>
+    <string name="result_save_failed">Could not save the result</string>
+    <string name="result_none">No result to show</string>
+    <string name="result_try_again">Try again</string>
+    <string name="result_home">Home</string>
+</resources>

@@ -11,7 +11,7 @@ import java.util.ArrayList;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "salah_companion.db";
-    private static final int DATABASE_VERSION = 2;
+    private static final int DATABASE_VERSION = 3;
 
     public DatabaseHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
@@ -262,6 +262,145 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     }
 
     // =================== END MEMBER 2 ===================
+
+    // ===================== MEMBER 3 =====================
+
+    private void addFlashcard(SQLiteDatabase db, String arabic, String translit,
+                              String meaning, String category) {
+        ContentValues v = new ContentValues();
+        v.put("arabic_text", arabic);
+        v.put("transliteration", translit);
+        v.put("meaning", meaning);
+        v.put("category", category);
+        v.put("is_custom", 0);
+        db.insert("flashcards", null, v);
+    }
+
+    private void seedFlashcards(SQLiteDatabase db) {
+        // Salah
+        addFlashcard(db, "اللَّهُ أَكْبَرُ", "Allahu Akbar",
+                "Allah is the Greatest (said to begin the prayer and when moving between positions)", "Salah");
+        addFlashcard(db, "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ", "A'udhu billahi minash-shaytanir-rajim",
+                "I seek refuge in Allah from the accursed Satan (said quietly before Al-Fatiha)", "Salah");
+        addFlashcard(db, "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", "Bismillahir-Rahmanir-Rahim",
+                "In the name of Allah, the Most Gracious, the Most Merciful", "Salah");
+        addFlashcard(db, "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ", "Alhamdu lillahi Rabbil-'alamin",
+                "All praise is for Allah, Lord of the worlds (the opening of Al-Fatiha)", "Salah");
+        addFlashcard(db, "سُبْحَانَ رَبِّيَ الْعَظِيمِ", "Subhana Rabbiyal-'Azim",
+                "Glory be to my Lord, the Most Great (said in ruku)", "Salah");
+        addFlashcard(db, "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ", "Sami'a Allahu liman hamidah",
+                "Allah hears the one who praises Him (said when rising from ruku)", "Salah");
+        addFlashcard(db, "رَبَّنَا وَلَكَ الْحَمْدُ", "Rabbana wa lakal-hamd",
+                "Our Lord, to You belongs all praise (said after rising from ruku)", "Salah");
+        addFlashcard(db, "سُبْحَانَ رَبِّيَ الْأَعْلَى", "Subhana Rabbiyal-A'la",
+                "Glory be to my Lord, the Most High (said in sujood)", "Salah");
+        addFlashcard(db, "رَبِّ اغْفِرْ لِي", "Rabbighfir li",
+                "My Lord, forgive me (said between the two sujood)", "Salah");
+        addFlashcard(db, "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ", "Ash-hadu an la ilaha illallah",
+                "I bear witness that there is no god but Allah (said in the tashahhud)", "Salah");
+        addFlashcard(db, "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ", "Allahumma salli 'ala Muhammad",
+                "O Allah, send prayers upon Muhammad (part of the salawat in the final sitting)", "Salah");
+        addFlashcard(db, "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ", "As-salamu 'alaykum wa rahmatullah",
+                "Peace and the mercy of Allah be upon you (the tasleem that ends the prayer)", "Salah");
+
+        // Athkar
+        addFlashcard(db, "سُبْحَانَ اللَّهِ", "SubhanAllah",
+                "Glory be to Allah (often said 33 times after the prayer)", "Athkar");
+        addFlashcard(db, "الْحَمْدُ لِلَّهِ", "Alhamdulillah",
+                "All praise is for Allah (often said 33 times after the prayer)", "Athkar");
+        addFlashcard(db, "أَسْتَغْفِرُ اللَّهَ", "Astaghfirullah",
+                "I seek Allah's forgiveness", "Athkar");
+
+        // Prayer names
+        addFlashcard(db, "الْفَجْرُ", "Fajr", "The dawn prayer (2 rak'ahs)", "Prayer names");
+        addFlashcard(db, "الظُّهْرُ", "Dhuhr", "The midday prayer (4 rak'ahs)", "Prayer names");
+        addFlashcard(db, "الْعَصْرُ", "Asr", "The afternoon prayer (4 rak'ahs)", "Prayer names");
+        addFlashcard(db, "الْمَغْرِبُ", "Maghrib", "The sunset prayer (3 rak'ahs)", "Prayer names");
+        addFlashcard(db, "الْعِشَاءُ", "Isha", "The night prayer (4 rak'ahs)", "Prayer names");
+    }
+
+    private Flashcard cursorToFlashcard(Cursor c) {
+        return new Flashcard(c.getInt(0), c.getString(1), c.getString(2),
+                c.getString(3), c.getString(4), c.getInt(5) == 1);
+    }
+
+    // INSERT
+    public boolean insertFlashcard(String arabic, String translit, String meaning,
+                                   String category, boolean isCustom) {
+        ContentValues v = new ContentValues();
+        v.put("arabic_text", arabic);
+        v.put("transliteration", translit);
+        v.put("meaning", meaning);
+        v.put("category", category);
+        v.put("is_custom", isCustom ? 1 : 0);
+        return getWritableDatabase().insert("flashcards", null, v) != -1;
+    }
+
+    // SELECT ALL
+    public ArrayList<Flashcard> getAllFlashcards() {
+        ArrayList<Flashcard> list = new ArrayList<>();
+        Cursor c = getReadableDatabase().rawQuery(
+                "SELECT id, arabic_text, transliteration, meaning, category, is_custom " +
+                        "FROM flashcards ORDER BY id", null);
+        try {
+            while (c.moveToNext()) list.add(cursorToFlashcard(c));
+        } finally {
+            c.close();
+        }
+        return list;
+    }
+
+    // SEARCH
+    public ArrayList<Flashcard> searchFlashcards(String q) {
+        ArrayList<Flashcard> list = new ArrayList<>();
+        String like = "%" + q + "%";
+        Cursor c = getReadableDatabase().rawQuery(
+                "SELECT id, arabic_text, transliteration, meaning, category, is_custom " +
+                        "FROM flashcards WHERE arabic_text LIKE ? OR transliteration LIKE ? " +
+                        "OR meaning LIKE ? ORDER BY id",
+                new String[]{like, like, like});
+        try {
+            while (c.moveToNext()) list.add(cursorToFlashcard(c));
+        } finally {
+            c.close();
+        }
+        return list;
+    }
+
+    // DELETE
+    public boolean deleteFlashcard(int id) {
+        return getWritableDatabase().delete("flashcards", "id = ?",
+                new String[]{String.valueOf(id)}) > 0;
+    }
+
+    // quiz_results: INSERT
+    public boolean insertQuizResult(String date, int score, int total, int xpEarned) {
+        ContentValues v = new ContentValues();
+        v.put("date", date);
+        v.put("score", score);
+        v.put("total", total);
+        v.put("xp_earned", xpEarned);
+        return getWritableDatabase().insert("quiz_results", null, v) != -1;
+    }
+
+    // quiz_results: SELECT ALL (newest first)
+    public ArrayList<QuizResult> getAllQuizResults() {
+        ArrayList<QuizResult> list = new ArrayList<>();
+        Cursor c = getReadableDatabase().rawQuery(
+                "SELECT id, date, score, total, xp_earned FROM quiz_results ORDER BY id DESC", null);
+        try {
+            while (c.moveToNext()) {
+                list.add(new QuizResult(c.getInt(0), c.getString(1),
+                        c.getInt(2), c.getInt(3), c.getInt(4)));
+            }
+        } finally {
+            c.close();
+        }
+        return list;
+    }
+
+    // =================== END MEMBER 3 ===================
+
     @Override
     public void onCreate(SQLiteDatabase db) {
 
@@ -300,7 +439,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         seedAthkar(db);       // M2
 
 
-        // M3: Seed flashcards here.
+        seedFlashcards(db);   // M3
     }
 
     public boolean insertPrayerLog(String date, String prayer, String status) {
