@@ -46,47 +46,57 @@
             android:layout_marginTop="16dp"
             android:stretchColumns="1">
 
-            <TableRow android:padding="8dp">
+            <TableRow>
                 <TextView
+                    android:padding="8dp"
                     android:text="@string/result_row_score"
                     android:textStyle="bold" />
                 <TextView
+                    android:padding="8dp"
                     android:id="@+id/tvRowScore"
                     android:gravity="end" />
             </TableRow>
 
-            <TableRow android:padding="8dp">
+            <TableRow>
                 <TextView
+                    android:padding="8dp"
                     android:text="@string/result_row_percentage"
                     android:textStyle="bold" />
                 <TextView
+                    android:padding="8dp"
                     android:id="@+id/tvRowPercentage"
                     android:gravity="end" />
             </TableRow>
 
-            <TableRow android:padding="8dp">
+            <TableRow>
                 <TextView
+                    android:padding="8dp"
                     android:text="@string/result_row_xp_earned"
                     android:textStyle="bold" />
                 <TextView
+                    android:padding="8dp"
                     android:id="@+id/tvRowXpEarned"
                     android:gravity="end" />
             </TableRow>
 
-            <TableRow android:padding="8dp">
+            <TableRow>
                 <TextView
+                    android:padding="8dp"
                     android:text="@string/result_row_total_xp"
                     android:textStyle="bold" />
                 <TextView
+                    android:padding="8dp"
                     android:id="@+id/tvRowTotalXp"
                     android:gravity="end" />
             </TableRow>
 
-            <TableRow android:padding="8dp">
+            <TableRow>
                 <TextView
+                    android:padding="8dp"
                     android:text="@string/result_row_level"
                     android:textStyle="bold" />
                 <TextView
+                    android:padding="8dp"
                     android:id="@+id/tvRowLevel"
                     android:gravity="end" />
             </TableRow>
@@ -134,15 +144,18 @@
             android:layout_height="wrap_content"
             android:stretchColumns="*">
 
-            <TableRow android:padding="8dp">
+            <TableRow>
                 <TextView
+                    android:padding="8dp"
                     android:text="@string/result_col_date"
                     android:textStyle="bold" />
                 <TextView
+                    android:padding="8dp"
                     android:gravity="center"
                     android:text="@string/result_col_score"
                     android:textStyle="bold" />
                 <TextView
+                    android:padding="8dp"
                     android:gravity="end"
                     android:text="@string/result_col_xp"
                     android:textStyle="bold" />

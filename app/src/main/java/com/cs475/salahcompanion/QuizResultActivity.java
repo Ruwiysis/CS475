@@ -100,8 +100,6 @@ public class QuizResultActivity extends AppCompatActivity {
 
         for (QuizResult r : db.getAllQuizResults()) {
             TableRow row = new TableRow(this);
-            int pad = dp(8);
-            row.setPadding(pad, pad, pad, pad);
 
             row.addView(makeCell(r.getDate(), Gravity.START));
             row.addView(makeCell(r.getScore() + " / " + r.getTotal(), Gravity.CENTER));
@@ -114,6 +112,8 @@ public class QuizResultActivity extends AppCompatActivity {
         TextView tv = new TextView(this);
         tv.setText(text);
         tv.setGravity(gravity);
+        int pad = dp(8);
+        tv.setPadding(pad, pad, pad, pad);   // pad the cell, not the row, so the last column is not cut off
         tv.setLayoutParams(new TableRow.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return tv;
