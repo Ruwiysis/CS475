@@ -121,7 +121,6 @@ public class PrayerTimesActivity extends AppCompatActivity {
         for (int i = 0; i < prayerNames.length; i++) {
 
             TableRow row = new TableRow(this);
-            row.setPadding(12, 18, 12, 18);
 
             TextView name = new TextView(this);
             name.setText(prayerNames[i]);
@@ -133,6 +132,10 @@ public class PrayerTimesActivity extends AppCompatActivity {
             time.setTextSize(16);
             time.setTextColor(getColor(R.color.primary));
             time.setGravity(Gravity.END);
+
+            // Pad the cells, not the row, so the time column is not cut off
+            name.setPadding(12, 18, 12, 18);
+            time.setPadding(12, 18, 12, 18);
 
             row.addView(name);
             row.addView(time);
@@ -186,7 +189,8 @@ public class PrayerTimesActivity extends AppCompatActivity {
 
             Prayer nextPrayer = prayerTimes.nextPrayer();
 
-            String nextName = "No upcoming prayer";
+            // After Isha the next prayer is tomorrow's Fajr
+            String nextName = "Fajr | الفجر (tomorrow)";
 
             if (nextPrayer != Prayer.NONE) {
                 switch (nextPrayer) {
@@ -213,7 +217,9 @@ public class PrayerTimesActivity extends AppCompatActivity {
 
             nextPrayerText.setText("Next Prayer: " + nextName);
 
-            int nextIndex = nextPrayer.ordinal();
+            // Prayer enum order is NONE, FAJR, SUNRISE, DHUHR, ASR, MAGHRIB, ISHA,
+            // so the row index is ordinal - 1. NONE (after Isha) highlights Fajr.
+            int nextIndex = (nextPrayer == Prayer.NONE) ? 0 : nextPrayer.ordinal() - 1;
 
             if (nextIndex >= 0 && nextIndex < timeViews.length) {
                 timeViews[nextIndex].setTypeface(null, Typeface.BOLD);
